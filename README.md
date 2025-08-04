@@ -45,8 +45,8 @@ YunseeScan Tools 是一款多阶段自动化Web安全扫描工具，采用模块
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/your-username/yunseescan-tools.git
-cd yunseescan-tools
+git clone https://github.com/your-username/yunseescan-tool.git
+cd yunseescan-tool
 ```
 
 2. **安装依赖**
@@ -249,13 +249,13 @@ YunseeScan-Tools/
 
 ## 联系方式
 
-- 项目主页: https://github.com/your-username/yunseescan_tools
-- 问题反馈: https://github.com/your-username/yunseescan_tools/issues
+- 项目主页: https://github.com/achenc1013/yunseescan_tool
+- 问题反馈: https://github.com/achenc1013/yunseescan_tool/issues
 - 邮箱: 1013199991@qq.com
 
 ## 更新日志
 
-### v1.0.0 (2024-12-01)
+### v1.0.0 (2025-08-04)
 - 测试版本发布
 - 支持三种扫描模式
 - 实现基础漏洞检测
@@ -263,4 +263,4 @@ YunseeScan-Tools/
 
 ---
 
-**YunseeScan Tools** - 让Web安全扫描更简单、更高效！ 
+**YunseeScan Tool** - 让Web安全扫描更简单、更高效！ 
