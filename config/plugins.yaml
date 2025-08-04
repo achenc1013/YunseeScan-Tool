@@ -1,0 +1,144 @@
+# YunseeScan Tools 插件配置文件
+
+# 信息收集插件
+info_gathering:
+  enabled: true
+  plugins:
+    - name: "directory_scanner"
+      enabled: true
+      description: "目录扫描插件"
+      priority: 1
+    - name: "file_scanner"
+      enabled: true
+      description: "文件扫描插件"
+      priority: 2
+    - name: "subdomain_scanner"
+      enabled: true
+      description: "子域名扫描插件"
+      priority: 3
+    - name: "port_scanner"
+      enabled: true
+      description: "端口扫描插件"
+      priority: 4
+
+# 快速扫描插件
+quick_scan:
+  enabled: true
+  plugins:
+    - name: "port_detector"
+      enabled: true
+      description: "端口检测插件"
+      priority: 1
+    - name: "fingerprint"
+      enabled: true
+      description: "指纹识别插件"
+      priority: 2
+    - name: "basic_vuln"
+      enabled: true
+      description: "基础漏洞检测插件"
+      priority: 3
+
+# 标准扫描插件
+standard_scan:
+  enabled: true
+  plugins:
+    - name: "crawler"
+      enabled: true
+      description: "Web爬虫插件"
+      priority: 1
+    - name: "input_detector"
+      enabled: true
+      description: "输入点检测插件"
+      priority: 2
+    - name: "vuln_scanner"
+      enabled: true
+      description: "漏洞扫描插件"
+      priority: 3
+
+# 深度扫描插件
+deep_scan:
+  enabled: true
+  plugins:
+    - name: "fuzzer"
+      enabled: true
+      description: "模糊测试插件"
+      priority: 1
+    - name: "advanced_vuln"
+      enabled: true
+      description: "高级漏洞检测插件"
+      priority: 2
+    - name: "logic_test"
+      enabled: true
+      description: "逻辑漏洞测试插件"
+      priority: 3
+
+# 第三方工具集成
+third_party:
+  enabled: false
+  tools:
+    - name: "sqlmap"
+      enabled: false
+      path: null
+      description: "SQL注入检测工具"
+    - name: "nuclei"
+      enabled: false
+      path: null
+      description: "漏洞模板引擎"
+    - name: "nmap"
+      enabled: false
+      path: null
+      description: "网络扫描工具"
+    - name: "whatweb"
+      enabled: false
+      path: null
+      description: "Web应用指纹识别"
+
+# 报告插件
+reporting:
+  enabled: true
+  plugins:
+    - name: "html_reporter"
+      enabled: true
+      description: "HTML报告生成器"
+      template: "templates/report.html"
+    - name: "json_reporter"
+      enabled: true
+      description: "JSON报告生成器"
+    - name: "yaml_reporter"
+      enabled: true
+      description: "YAML报告生成器"
+    - name: "pdf_reporter"
+      enabled: false
+      description: "PDF报告生成器"
+
+# 通知插件
+notifications:
+  enabled: false
+  plugins:
+    - name: "email_notifier"
+      enabled: false
+      description: "邮件通知插件"
+      config:
+        smtp_server: null
+        smtp_port: 587
+        username: null
+        password: null
+        recipients: []
+    - name: "slack_notifier"
+      enabled: false
+      description: "Slack通知插件"
+      config:
+        webhook_url: null
+        channel: null
+    - name: "webhook_notifier"
+      enabled: false
+      description: "Webhook通知插件"
+      config:
+        webhook_url: null
+        method: "POST"
+
+# 自定义插件
+custom:
+  enabled: false
+  plugins: []
+  plugin_directory: "plugins/custom" 

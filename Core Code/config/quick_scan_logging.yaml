@@ -1,0 +1,159 @@
+# Quick Scan Logging Configuration
+# This configuration provides optimized logging settings for quick scan mode
+
+# Quick scan specific logging settings
+quick_scan:
+  # Logging level for quick scan mode
+  # DEBUG: Show all messages (verbose)
+  # INFO: Show important progress messages
+  # WARNING: Show only warnings and errors (quiet mode - recommended)
+  # ERROR: Show only errors
+  # CRITICAL: Show only critical errors
+  log_level: "WARNING"
+  
+  # Enable verbose logging (overrides quiet mode)
+  verbose: false
+  
+  # Show progress for major vulnerability types only
+  show_major_progress: true
+  
+  # Major vulnerability types that should show progress
+  major_vulnerability_types:
+    - "Enhanced SQL Injection"
+    - "Enhanced XSS"
+    - "Enhanced Command Injection"
+    - "Enhanced SSTI"
+  
+  # Suppress debug messages for these components
+  suppress_debug_for:
+    - "payload_testing"
+    - "baseline_requests"
+    - "error_handling"
+    - "http_requests"
+  
+  # Console output settings
+  console:
+    # Use colored output
+    use_colors: true
+    
+    # Show timestamps in console
+    show_timestamps: false
+    
+    # Compact format for quick scan
+    compact_format: true
+    
+    # Progress indicators
+    show_progress_bar: true
+    show_spinner: true
+  
+  # File logging settings (if enabled)
+  file_logging:
+    # Enable file logging for quick scan
+    enabled: false
+    
+    # Log file path for quick scan
+    file_path: "output/logs/quick_scan.log"
+    
+    # Log level for file (can be different from console)
+    file_log_level: "DEBUG"
+    
+    # Include full traceback in file logs
+    include_traceback: true
+
+# Performance optimizations for logging
+performance:
+  # Reduce logging frequency for repetitive operations
+  reduce_repetitive_logs: true
+  
+  # Batch log messages to reduce I/O
+  batch_logging: true
+  
+  # Maximum log messages per second (rate limiting)
+  max_logs_per_second: 10
+  
+  # Buffer size for batched logging
+  log_buffer_size: 100
+
+# Message formatting
+formatting:
+  # Quick scan message format
+  quick_format: "%(levelname)s - %(message)s"
+  
+  # Detailed format (when verbose is enabled)
+  detailed_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Error format
+  error_format: "%(asctime)s - %(name)s - ERROR - %(message)s"
+  
+  # Progress message format
+  progress_format: "%(message)s"
+
+# Vulnerability-specific logging
+vulnerability_logging:
+  # SQL Injection
+  sql_injection:
+    log_each_payload: false
+    log_database_type_progress: false
+    log_parameter_testing: true
+    log_vulnerabilities_found: true
+  
+  # XSS
+  xss:
+    log_each_payload: false
+    log_context_testing: false
+    log_vulnerabilities_found: true
+  
+  # Command Injection
+  command_injection:
+    log_each_payload: false
+    log_os_type_testing: false
+    log_vulnerabilities_found: true
+  
+  # SSTI
+  ssti:
+    log_each_payload: false
+    log_template_engine_testing: false
+    log_vulnerabilities_found: true
+  
+  # File Inclusion
+  file_inclusion:
+    log_each_payload: false
+    log_lfi_rfi_testing: false
+    log_vulnerabilities_found: true
+  
+  # XXE
+  xxe:
+    log_each_payload: false
+    log_xml_testing: false
+    log_vulnerabilities_found: true
+
+# Error handling
+error_handling:
+  # Log level for HTTP errors
+  http_error_level: "DEBUG"
+  
+  # Log level for parsing errors
+  parsing_error_level: "DEBUG"
+  
+  # Log level for timeout errors
+  timeout_error_level: "DEBUG"
+  
+  # Log level for connection errors
+  connection_error_level: "WARNING"
+  
+  # Include stack trace for errors
+  include_stack_trace: false
+  
+  # Maximum error messages per vulnerability type
+  max_errors_per_vuln_type: 5
+
+# Integration with existing logging system
+integration:
+  # Respect global logging configuration
+  respect_global_config: true
+  
+  # Override global settings for quick scan
+  override_global_for_quick_scan: true
+  
+  # Restore original logging after scan
+  restore_after_scan: true

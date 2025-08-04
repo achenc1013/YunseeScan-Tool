@@ -1,0 +1,44 @@
+# YunseeScan 安全扫描报告
+
+**生成时间:** {{ scan_date }}
+
+## 扫描摘要
+
+| 参数 | 值 |
+|------|-----|
+| 目标URL | {{ target_url }} |
+| 扫描模式 | {{ scan_mode }} |
+| 扫描状态 | {{ scan_status }} |
+| 扫描时长 | {{ scan_duration }}秒 |
+| 发现漏洞数 | {{ vulnerability_count }} |
+
+{% if vulnerabilities %}
+## 发现的漏洞
+
+{% for vuln in vulnerabilities %}
+### {{ vuln.type }}
+
+- **严重程度:** {{ vuln.severity }}
+- **描述:** {{ vuln.description }}
+{% if vuln.url %}- **URL:** {{ vuln.url }}{% endif %}
+{% if vuln.payload %}- **Payload:** `{{ vuln.payload }}`{% endif %}
+{% if vuln.evidence %}- **证据:**
+```
+{{ vuln.evidence }}
+```{% endif %}
+
+---
+{% endfor %}
+{% endif %}
+
+{% if discovered_urls %}
+## 发现的URL
+
+| URL | 状态码 | 内容类型 | 内容长度 |
+|-----|--------|----------|----------|
+{% for url in discovered_urls %}| {{ url.url }} | {{ url.status_code }} | {{ url.content_type }} | {{ url.content_length }} |
+{% endfor %}
+{% endif %}
+
+---
+*报告由 YunseeScan Tools 生成*

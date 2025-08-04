@@ -1,0 +1,94 @@
+# YunseeScan Tools 主配置文件
+
+# 扫描配置
+scan:
+  mode: "quick"  # info, quick, standard, deep
+  threads: 10
+  timeout: 30
+  max_retries: 3
+  max_pages: 1000
+  max_depth: 5
+  crawl_delay: 1.0
+  use_enhanced_scanner: true  # 启用增强漏洞扫描器
+  delay: 0.1  # 请求间延迟（秒）- 减少延迟提高速度
+  quick_scan_payloads: 3  # 快速扫描模式每种类型的payload数量
+
+# 网络配置
+network:
+  user_agent: "YunseeScan/1.0 (Security Scanner)"
+  proxy: null
+  verify_ssl: true
+  follow_redirects: true
+  max_redirects: 5
+
+# 输出配置
+output:
+  enabled: true
+  directory: "output"
+  format: "html"  # html, json, yaml, txt
+  save_logs: true
+  save_data: true
+
+# 字典配置
+wordlists:
+  directory: "dicts"
+  directories: "directories.txt"
+  files: "files.txt"
+  subdomains: "subdomains.txt"
+  custom: null
+
+# 爬虫配置
+crawler:
+  respect_robots_txt: true
+  follow_links: true
+  extract_forms: true
+  extract_inputs: true
+  javascript_enabled: true
+
+# 漏洞检测配置
+vulnerabilities:
+  sql_injection: true
+  xss: true
+  lfi: true
+  rfi: true
+  command_injection: true
+  open_redirect: true
+  ssrf: true
+  file_upload: true
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "output/logs/yunseescan.log"
+  max_size: "10MB"
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # 快速扫描模式的日志配置
+  quick_scan:
+    # 快速扫描时的日志级别 (ERROR = 超安静模式，只显示错误)
+    level: "ERROR"
+    # 是否启用详细日志 (true = 显示所有调试信息)
+    verbose: false
+    # 是否显示进度信息
+    show_progress: true
+
+# 数据库配置
+database:
+  type: "sqlite"
+  path: "output/data/yunseescan.db"
+  auto_backup: true
+
+# 性能配置
+performance:
+  memory_limit: "1GB"
+  cpu_limit: 80
+  connection_pool_size: 100
+  request_rate_limit: 100  # requests per second
+
+# 安全配置
+security:
+  max_payload_size: "1MB"
+  dangerous_extensions: ["php", "jsp", "asp", "aspx", "exe", "bat", "sh"]
+  whitelist_domains: []
+  blacklist_domains: [] 

@@ -1,0 +1,253 @@
+# Enhanced Scanner Configuration
+# This configuration file contains settings for the enhanced JS sensitive information detector
+# and vulnerability scanner with improved accuracy and new vulnerability detection capabilities.
+
+# JS Sensitive Information Detector Enhanced Settings
+js_detector:
+  # Maximum file size to analyze (in bytes)
+  max_file_size: 5242880  # 5MB
+  
+  # Whether to analyze minified JavaScript files
+  analyze_minified: true
+  
+  # Whether to extract and analyze comments
+  extract_comments: true
+  
+  # Whether to decode encoded strings (base64, etc.)
+  decode_strings: true
+  
+  # Enhanced accuracy settings
+  accuracy:
+    # Minimum entropy threshold for real secrets (0.0 - 8.0)
+    min_entropy_threshold: 3.5
+    
+    # Minimum lengths for different secret types
+    min_lengths:
+      api_key: 16
+      token: 20
+      password: 6
+      secret: 8
+    
+    # Known test domains to filter out
+    test_domains:
+      - "example.com"
+      - "test.com"
+      - "localhost"
+      - "127.0.0.1"
+      - "demo.com"
+      - "sample.com"
+      - "placeholder.com"
+    
+    # Known test values to filter out
+    test_values:
+      - "test"
+      - "example"
+      - "placeholder"
+      - "demo"
+      - "sample"
+      - "your_key"
+      - "your_token"
+      - "your_secret"
+      - "api_key_here"
+      - "token_here"
+      - "secret_here"
+      - "password_here"
+      - "key_here"
+
+# Enhanced Vulnerability Scanner Settings
+vuln_scanner:
+  # Maximum number of payloads to test per vulnerability type
+  max_payloads: 10
+  
+  # Request timeout in seconds
+  timeout: 30
+  
+  # Delay between tests in seconds (to avoid overwhelming the target)
+  delay: 0.5
+  
+  # Whether to verify discovered vulnerabilities with additional tests
+  verify: true
+  
+  # Test depth: basic, standard, deep
+  depth: "standard"
+  
+  # Enhanced detection settings
+  detection:
+    # SQL injection detection thresholds
+    sql_injection:
+      # Minimum response time for time-based detection (seconds)
+      time_threshold: 4.5
+      
+      # Enable advanced error pattern matching
+      advanced_error_detection: true
+      
+      # Enable boolean-based blind detection
+      boolean_blind_detection: true
+    
+    # XSS detection settings
+    xss:
+      # Enable DOM-based XSS detection
+      dom_based_detection: true
+      
+      # Enable filter bypass testing
+      filter_bypass_testing: true
+      
+      # Context analysis for execution verification
+      context_verification: true
+    
+    # XXE injection settings
+    xxe:
+      # Enable file read detection
+      file_read_detection: true
+      
+      # Enable SSRF via XXE detection
+      ssrf_detection: true
+      
+      # Enable parameter entity testing
+      parameter_entity_testing: true
+      
+      # Enable PHP wrapper testing
+      php_wrapper_testing: true
+    
+    # SSTI (Server-Side Template Injection) settings
+    ssti:
+      # Template engines to test
+      engines:
+        - "jinja2"
+        - "twig"
+        - "smarty"
+        - "freemarker"
+        - "velocity"
+      
+      # Enable mathematical expression evaluation testing
+      math_evaluation_testing: true
+      
+      # Enable template engine fingerprinting
+      engine_fingerprinting: true
+    
+    # File inclusion settings
+    file_inclusion:
+      # Enable Linux LFI testing
+      linux_lfi: true
+      
+      # Enable Windows LFI testing
+      windows_lfi: true
+      
+      # Enable RFI testing
+      rfi_testing: true
+      
+      # Enable log poisoning detection
+      log_poisoning: true
+      
+      # Enable PHP wrapper testing
+      php_wrapper_testing: true
+    
+    # RCE (Remote Code Execution) settings
+    rce:
+      # Enable Unix command injection testing
+      unix_command_injection: true
+      
+      # Enable Windows command injection testing
+      windows_command_injection: true
+      
+      # Enable PHP code injection testing
+      php_code_injection: true
+      
+      # Enable deserialization testing
+      deserialization_testing: true
+      
+      # Enable time-based detection
+      time_based_detection: true
+    
+    # Command injection enhanced settings
+    command_injection:
+      # Platform detection and testing
+      auto_platform_detection: true
+      
+      # Enhanced output pattern matching
+      enhanced_pattern_matching: true
+      
+      # Time-based detection threshold (seconds)
+      time_threshold: 4.0
+      
+      # Multiple indicator requirement for medium confidence
+      multi_indicator_requirement: true
+
+# Confidence and Accuracy Settings
+confidence:
+  # Confidence calculation weights
+  weights:
+    entropy: 0.3
+    length: 0.2
+    complexity: 0.2
+    context: 0.2
+    pattern_match: 0.1
+  
+  # Minimum confidence levels to report
+  min_confidence:
+    critical_severity: "Medium"
+    high_severity: "Low"
+    medium_severity: "Low"
+    low_severity: "Very Low"
+
+# Reporting Settings
+reporting:
+  # Include detailed context analysis in reports
+  include_context_analysis: true
+  
+  # Include entropy calculations in reports
+  include_entropy_data: true
+  
+  # Include confidence scores in reports
+  include_confidence_scores: true
+  
+  # Maximum evidence length to include in reports
+  max_evidence_length: 500
+  
+  # Include false positive analysis
+  include_false_positive_analysis: true
+
+# Performance Settings
+performance:
+  # Maximum concurrent requests
+  max_concurrent_requests: 10
+  
+  # Request rate limiting (requests per second)
+  rate_limit: 5
+  
+  # Memory usage limits
+  max_memory_usage: "1GB"
+  
+  # Enable caching for repeated requests
+  enable_caching: true
+
+# Logging Settings
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "WARNING"
+
+  # Enable detailed vulnerability detection logging
+  detailed_detection_logging: false
+
+  # Enable performance metrics logging
+  performance_logging: false
+
+  # Log file path (optional)
+  log_file: "logs/enhanced_scanner.log"
+
+# Advanced Settings
+advanced:
+  # Enable experimental detection methods
+  experimental_detection: false
+  
+  # Custom payload files (optional)
+  custom_payloads:
+    sql_injection: "payloads/custom_sql.txt"
+    xss: "payloads/custom_xss.txt"
+    xxe: "payloads/custom_xxe.txt"
+  
+  # Custom false positive patterns
+  custom_false_positives: "config/false_positives.yaml"
+  
+  # Enable machine learning assisted detection (future feature)
+  ml_assisted_detection: false

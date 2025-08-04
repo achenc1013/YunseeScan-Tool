@@ -1,0 +1,53 @@
+# YunseeScan Tools Dependencies
+# Updated for v1.3.0 - Third Stage Completion
+
+# Core dependencies
+rich>=13.0.0
+pyyaml>=6.0
+requests>=2.31.0
+aiohttp>=3.8.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Browser automation (for future standard scan module)
+selenium>=4.15.0
+playwright>=1.40.0
+
+# Data processing
+pandas>=2.0.0
+
+# Network and security
+cryptography>=41.0.0
+urllib3>=2.0.0
+
+# Async processing
+aiofiles>=23.0.0
+
+# Command line interface
+colorama>=0.4.6
+tqdm>=4.65.0
+
+# Report generation
+jinja2>=3.1.0
+markdown>=3.5.0
+
+# Additional dependencies for enhanced features
+# JSON processing (built-in json module used)
+# Regular expressions (built-in re module used)
+# URL parsing (built-in urllib.parse used)
+# Time operations (built-in time module used)
+# Path operations (built-in pathlib used)
+# Hash operations (built-in hashlib used)
+# Socket operations (built-in socket used)
+
+# Development tools
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Optional dependencies for enhanced functionality
+# These are not strictly required but provide additional features
+# dnspython>=2.4.0  # For DNS resolution
+# python-nmap>=0.7.1  # For advanced port scanning
+# scapy>=2.5.0  # For packet manipulation
+# pyopenssl>=23.0.0  # For SSL/TLS analysis
