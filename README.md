@@ -1,6 +1,6 @@
 # YunseeScan Tool（Beta）
 
-YunseeScan Tools 是一款多阶段自动化Web安全扫描工具，采用模块化架构设计，提供从信息收集到深度漏洞检测的完整解决方案。
+YunseeScan Tool 是一款多阶段自动化Web安全扫描工具，采用模块化架构设计，提供从信息收集到深度漏洞检测的完整解决方案。
 
 ## 功能特性
 
